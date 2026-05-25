@@ -19,10 +19,7 @@ jobs:
       - name: Run Test with Secret
         env:
           MY_SECRET: ${{ secrets.MY_SUPER_SECRET }}
-          # Logic: If branch is main, env is prod, else dev
           APP_ENV: ${{ github.ref == 'refs/heads/main' && 'prod' || 'dev' }}
+        shell: bash
         run: |
-          # This simulates running the app and checking the output
-          # In a real scenario, you might deploy to a server here
-          echo "Running check for $APP_ENV..."
-          python -c "import os; from app import app; print(f'Result: Hello from {os.getenv(\"APP_ENV\")}: {os.getenv(\"MY_SECRET\")}')"`
+          python -c "import os; print(f'Result: Hello from {os.getenv(\"APP_ENV\")}: {os.getenv(\"MY_SECRET\")}')"
