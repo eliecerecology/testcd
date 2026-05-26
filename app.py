@@ -4,7 +4,7 @@ import os
 app = FastAPI()
 
 # Accessing the secret from the environment variable
-SECRET_VAL = os.getenv("MY_SECRET", "prod-secret")
+SECRET_VAL = os.getenv("MY_SECRET", "pico")
 ENV_TYPE = os.getenv("APP_ENV", "production")
 
 @app.get("/")
