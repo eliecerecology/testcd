@@ -9,12 +9,15 @@ SECRET_VAL = os.getenv("MY_SUPER_SECRET", "no secret detected")
 ENV_TYPE = os.getenv("APP_ENV", "production")
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
 
+
 class ChatRequest(BaseModel):
     prompt: str
+
 
 @app.get("/")
 def read_root():
     return {"message": f"[APP] Hello from {SECRET_VAL}"}
+
 
 @app.post("/chat")
 def chat(request: ChatRequest):
